@@ -1,63 +1,50 @@
 #include <assert.h>
 #include <stdio.h>
+#include "Sorting.h"
+#include "Tests.h"
 
-void mySwap(int* a, int* b)
-{
-	int tmp = *a;
-	*a = *b;
-	*b = tmp;
-}
-
-void bubbleSort(int A[], int n)
-{
-	bool swapped = true;
-	while (swapped)
-	{
-		swapped = false;
-		for (int i = 1; i < n; i++)
-		{
-			printf("1: %d\n", i);
-			if (A[i - 1] > A[i])
-			{
-				printf("2: %d > %d\n", A[i - 1], A[i]);
-				mySwap(&A[i - 1], &A[i]);
-				swapped = true;
-
-				for (int i = 0; i < n; i++) {
-					printf("%d ", A[i]);
-				}
-					printf("\n");
-			}
-		}
-	}
-}
+#include <stdlib.h>
+#include <time.h>
+//Билет 5.
 
 int main()
 {
-	int a = 5;
-	int b = 6;
+	srand(time(NULL));
 
-	mySwap(&a, &b);
+	int A[200];
+	int B[5000];
+	int C[20000];
 
-	assert(a == 6);
-	assert(b == 5);
+	// small  : Random, Ordered, Revers
+	// medium : Random, Ordered, Revers
+	// large  : Random, Ordered, Revers
+	double TimesBubbleSort[3][3];
 
-	int A[] = { a,b,1,2,3 };
-	assert(sizeof(A) / sizeof(A[0]) == 5);
-	int n = sizeof(A) / sizeof(A[0]);
-	bubbleSort(A, n);
-	printf("Sorted array: ");
-	for (int i = 0; i < n; i++) {
-		printf("%d ", A[i]);
-	}
-	printf("\n");
-	bool sorted = true;
-	for (int i = 1; i < n; i++)
+
+	CaptureBubbleSortTimings(A, 200, TimesBubbleSort[0]);
+	CaptureBubbleSortTimings(B, 5000, TimesBubbleSort[1]);
+	CaptureBubbleSortTimings(C, 20000, TimesBubbleSort[2]);
+
+	//
+	printf("Bubble sort: \n");
+	printf("Random\t\tOrdered\t\tRevers\n");
+
+	for (int i = 0; i<3; i++) 
 	{
-		if (A[i - 1] > A[i])
+		for(int j = 0; j<3; j++)
 		{
-			sorted = false;
+			printf("%f\t", TimesBubbleSort[i][j]);
 		}
+		if (i == 0) {
+			printf("Small");
+		}
+		if (i == 1) {
+			printf("Medium");
+		}
+		if (i == 2) {
+			printf("Large");
+		}
+		printf("\n");
+
 	}
-	assert(sorted == true);
 }
