@@ -105,7 +105,89 @@ int main()
 			}
 			if (sort_number == 5)
 			{
+				double TimesShellSort[3][3];
 
+				CaptureShellSortTimings(A, SMALL_SIZE, TimesShellSort[0]);
+				CaptureShellSortTimings(B, MEDIUM_SIZE, TimesShellSort[1]);
+				CaptureShellSortTimings(C, LARGE_SIZE, TimesShellSort[2]);
+
+				double TimesBubbleSort[3][3];
+
+				CaptureBubbleSortTimings(A, SMALL_SIZE, TimesBubbleSort[0]);
+				CaptureBubbleSortTimings(B, MEDIUM_SIZE, TimesBubbleSort[1]);
+				CaptureBubbleSortTimings(C, LARGE_SIZE, TimesBubbleSort[2]);
+
+				double TimesComparisonCountingSort[3][3];
+
+				CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
+				CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
+				CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
+
+				double TimesSelectionSort[3][3];
+
+				CaptureSelectionSortTimings(A, SMALL_SIZE, TimesSelectionSort[0]);
+				CaptureSelectionSortTimings(B, MEDIUM_SIZE, TimesSelectionSort[1]);
+				CaptureSelectionSortTimings(C, LARGE_SIZE, TimesSelectionSort[2]);
+
+
+				for (int i=0;i<3;i++)
+				{
+					for (int j= 0; j < 3; j++)
+					{
+						double minTime = TimesShellSort[i][j];
+
+						if(TimesBubbleSort[i][j] < minTime)
+						{
+							minTime = TimesBubbleSort[i][j];
+						}
+						if (TimesComparisonCountingSort[i][j] < minTime)
+						{
+							minTime = TimesComparisonCountingSort[i][j];
+						}
+						if (TimesSelectionSort[i][j] < minTime)
+						{
+							minTime = TimesSelectionSort[i][j];
+						}
+
+						char letters[5];
+						int k = 0;
+						if (minTime == TimesShellSort[i][j])
+						{
+							letters[k] = 'S';
+							k++;
+						}
+						if (minTime == TimesBubbleSort[i][j])
+						{
+							letters[k] = 'B';
+							k++;
+						}
+						if (minTime == TimesComparisonCountingSort[i][j])
+						{
+							letters[k] = 'C';
+							k++;
+						}
+						if (minTime == TimesSelectionSort[i][j])
+						{
+							letters[k] = 's';
+							k++;
+						}
+						letters[k] = '\0';
+						for (int z = 0; z<5; z++)
+						{
+							if (letters[z] == '\0')
+							{
+								break;
+							}
+							if (z > 0)
+							{
+								printf("/");
+							}
+							printf("%c", letters[z]);
+						}
+						printf("\t");
+					}
+					printf("\n");
+				}
 			}
 		}
 	}
