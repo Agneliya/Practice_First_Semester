@@ -7,7 +7,7 @@ void bubbleSort(int A[], int n);
 
 void MyShellSort(int* I, int n);
 
-void MyComparisonCountingSort(int* I, int* count, int* res, int n);
+void MyComparisonCountingSort(int* I, int n);
 
 void MySelectionSort(int* I, int n);
 

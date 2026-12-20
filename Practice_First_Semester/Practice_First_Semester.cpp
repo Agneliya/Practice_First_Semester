@@ -88,9 +88,9 @@ int main()
 			{
 				double TimesComparisonCountingSort[3][3];
 
-				CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
-				CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
-				CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
+				CaptureComparisonCountingSortTimings(A, SMALL_SIZE, TimesComparisonCountingSort[0]);
+				CaptureComparisonCountingSortTimings(B, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
+				CaptureComparisonCountingSortTimings(C, LARGE_SIZE, TimesComparisonCountingSort[2]);
 
 				PrintSortTimings("Comparison Counting", TimesComparisonCountingSort);
 			}
@@ -124,9 +124,9 @@ int main()
 
 				double TimesComparisonCountingSort[3][3];
 
-				CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
-				CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
-				CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
+				CaptureComparisonCountingSortTimings(A, SMALL_SIZE, TimesComparisonCountingSort[0]);
+				CaptureComparisonCountingSortTimings(B, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
+				CaptureComparisonCountingSortTimings(C, LARGE_SIZE, TimesComparisonCountingSort[2]);
 				PrintSortTimings("Comparison Counting", TimesComparisonCountingSort);
 
 
