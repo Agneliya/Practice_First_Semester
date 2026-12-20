@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 #include <time.h>
+#include <cmath>
 
 //Билет 5.
 
@@ -110,26 +111,34 @@ int main()
 				CaptureShellSortTimings(A, SMALL_SIZE, TimesShellSort[0]);
 				CaptureShellSortTimings(B, MEDIUM_SIZE, TimesShellSort[1]);
 				CaptureShellSortTimings(C, LARGE_SIZE, TimesShellSort[2]);
+				PrintSortTimings("Shell", TimesShellSort);
+
 
 				double TimesBubbleSort[3][3];
 
 				CaptureBubbleSortTimings(A, SMALL_SIZE, TimesBubbleSort[0]);
 				CaptureBubbleSortTimings(B, MEDIUM_SIZE, TimesBubbleSort[1]);
 				CaptureBubbleSortTimings(C, LARGE_SIZE, TimesBubbleSort[2]);
+				PrintSortTimings("Bubble", TimesBubbleSort);
+
 
 				double TimesComparisonCountingSort[3][3];
 
 				CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
 				CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
 				CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
+				PrintSortTimings("Comparison Counting", TimesComparisonCountingSort);
+
 
 				double TimesSelectionSort[3][3];
 
 				CaptureSelectionSortTimings(A, SMALL_SIZE, TimesSelectionSort[0]);
 				CaptureSelectionSortTimings(B, MEDIUM_SIZE, TimesSelectionSort[1]);
 				CaptureSelectionSortTimings(C, LARGE_SIZE, TimesSelectionSort[2]);
+				PrintSortTimings("Selection", TimesSelectionSort);
 
-
+				printf("Better sort: \n");
+				printf("Random\tOrdered\tRevers\n");
 				for (int i=0;i<3;i++)
 				{
 					for (int j= 0; j < 3; j++)
@@ -151,22 +160,23 @@ int main()
 
 						char letters[5];
 						int k = 0;
-						if (minTime == TimesShellSort[i][j])
+
+						if (fabs(minTime - TimesShellSort[i][j]) < 0.000001f)
 						{
 							letters[k] = 'S';
 							k++;
 						}
-						if (minTime == TimesBubbleSort[i][j])
+						if (fabs(minTime - TimesBubbleSort[i][j]) < 0.000001f)
 						{
 							letters[k] = 'B';
 							k++;
 						}
-						if (minTime == TimesComparisonCountingSort[i][j])
+						if (fabs(minTime - TimesComparisonCountingSort[i][j]) < 0.000001f)
 						{
 							letters[k] = 'C';
 							k++;
 						}
-						if (minTime == TimesSelectionSort[i][j])
+						if (fabs(minTime - TimesSelectionSort[i][j]) < 0.000001f)
 						{
 							letters[k] = 's';
 							k++;
@@ -186,8 +196,21 @@ int main()
 						}
 						printf("\t");
 					}
+					if(i == 0)
+					{
+						printf("Small");
+					}
+					if (i == 1)
+					{
+						printf("Medium");
+					}
+					if (i == 2)
+					{
+						printf("Large");
+					}
 					printf("\n");
 				}
+				printf("\nS - Shell\nB - Bubble\nC - Comparison Counting\ns - Selection\n");
 			}
 		}
 	}
