@@ -8,7 +8,33 @@
 
 //Билет 5.
 
+void PrintSortTimings(const char* sortName, double Timings[3][3])
+{
+	printf("%s sort: \n", sortName);
+	printf("Random\t\tOrdered\t\tRevers\n");
 
+	for (int i = 0; i < 3; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			printf("%f\t", Timings[i][j]);
+		}
+		if (i == 0)
+		{
+			printf("Small");
+		}
+		if (i == 1)
+		{
+			printf("Medium");
+		}
+		if (i == 2)
+		{
+			printf("Large");
+		}
+		printf("\n");
+	}
+	printf("\n");
+}
 
 int main()
 {
@@ -26,131 +52,61 @@ int main()
 	int A[SMALL_SIZE];
 	int B[MEDIUM_SIZE];
 	int C[LARGE_SIZE];
-	
+
 	int count[LARGE_SIZE];
 	int res[LARGE_SIZE];
 
-	// small  : Random, Ordered, Revers
-	// medium : Random, Ordered, Revers
-	// large  : Random, Ordered, Revers
-	double TimesBubbleSort[3][3];
-
-	CaptureBubbleSortTimings(A, SMALL_SIZE, TimesBubbleSort[0]);
-	CaptureBubbleSortTimings(B, MEDIUM_SIZE, TimesBubbleSort[1]);
-	CaptureBubbleSortTimings(C, LARGE_SIZE, TimesBubbleSort[2]);
-
-	//
-	printf("Bubble sort: \n");
-	printf("Random\t\tOrdered\t\tRevers\n");
-
-	for (int i = 0; i < 3; i++)
+	while(true)
 	{
-		for (int j = 0; j < 3; j++)
+		printf("Ticket 5. \nWrite number srting and press enter.\n 1. Shell\n 2. Bubble\n 3. Comparison Counting\n 4. Selection\n 5. All\n");
+		int sort_number = 0;
+		scanf_s("%d", &sort_number);
+		if (sort_number >= 1 && sort_number <= 5)
 		{
-			printf("%f\t", TimesBubbleSort[i][j]);
-		}
-		if (i == 0)
-		{
-			printf("Small");
-		}
-		if (i == 1)
-		{
-			printf("Medium");
-		}
-		if (i == 2)
-		{
-			printf("Large");
-		}
-		printf("\n");
+			if (sort_number == 1)
+			{
+				double TimesShellSort[3][3];
 
-	}
-	double TimesShellSort[3][3];
+				CaptureShellSortTimings(A, SMALL_SIZE, TimesShellSort[0]);
+				CaptureShellSortTimings(B, MEDIUM_SIZE, TimesShellSort[1]);
+				CaptureShellSortTimings(C, LARGE_SIZE, TimesShellSort[2]);
 
-	CaptureShellSortTimings(A, SMALL_SIZE, TimesShellSort[0]);
-	CaptureShellSortTimings(B, MEDIUM_SIZE, TimesShellSort[1]);
-	CaptureShellSortTimings(C, LARGE_SIZE, TimesShellSort[2]);
+				PrintSortTimings("Shell", TimesShellSort);
+			}
+			if (sort_number == 2)
+			{
+				double TimesBubbleSort[3][3];
 
-	printf("\nShell sort: \n");
-	printf("Random\t\tOrdered\t\tRevers\n");
+				CaptureBubbleSortTimings(A, SMALL_SIZE, TimesBubbleSort[0]);
+				CaptureBubbleSortTimings(B, MEDIUM_SIZE, TimesBubbleSort[1]);
+				CaptureBubbleSortTimings(C, LARGE_SIZE, TimesBubbleSort[2]);
 
-	for (int i = 0; i < 3; i++)
-	{
-		for (int j = 0; j < 3; j++)
-		{
-			printf("%f\t", TimesShellSort[i][j]);
-		}
-		if (i == 0)
-		{
-			printf("Small");
-		}
-		if (i == 1)
-		{
-			printf("Medium");
-		}
-		if (i == 2)
-		{
-			printf("Large");
-		}
-		printf("\n");
-	}
-	double TimesComparisonCountingSort[3][3];
+				PrintSortTimings("Bubble", TimesBubbleSort);
+			}
+			if (sort_number == 3)
+			{
+				double TimesComparisonCountingSort[3][3];
 
-	CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
-	CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
-	CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
+				CaptureComparisonCountingSortTimings(A, count, res, SMALL_SIZE, TimesComparisonCountingSort[0]);
+				CaptureComparisonCountingSortTimings(B, count, res, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
+				CaptureComparisonCountingSortTimings(C, count, res, LARGE_SIZE, TimesComparisonCountingSort[2]);
 
-	printf("\nComparison Counting sort: \n");
-	printf("Random\t\tOrdered\t\tRevers\n");
+				PrintSortTimings("Comparison Counting", TimesComparisonCountingSort);
+			}
+			if (sort_number == 4)
+			{
+				double TimesSelectionSort[3][3];
 
-	for (int i = 0; i < 3; i++)
-	{
-		for (int j = 0; j < 3; j++)
-		{
-			printf("%f\t", TimesComparisonCountingSort[i][j]);
-		}
-		if (i == 0)
-		{
-			printf("Small");
-		}
-		if (i == 1)
-		{
-			printf("Medium");
-		}
-		if (i == 2)
-		{
-			printf("Large");
-		}
-		printf("\n");
-	}
-	double TimesSelectionSort[3][3];
+				CaptureSelectionSortTimings(A, SMALL_SIZE, TimesSelectionSort[0]);
+				CaptureSelectionSortTimings(B, MEDIUM_SIZE, TimesSelectionSort[1]);
+				CaptureSelectionSortTimings(C, LARGE_SIZE, TimesSelectionSort[2]);
 
-	CaptureSelectionSortTimings(A, SMALL_SIZE, TimesSelectionSort[0]);
-	CaptureSelectionSortTimings(B, MEDIUM_SIZE, TimesSelectionSort[1]);
-	CaptureSelectionSortTimings(C, LARGE_SIZE, TimesSelectionSort[2]);
+				PrintSortTimings("Selection", TimesSelectionSort);
+			}
+			if (sort_number == 5)
+			{
 
-	//
-	printf("\nSelection sort: \n");
-	printf("Random\t\tOrdered\t\tRevers\n");
-
-	for (int i = 0; i < 3; i++)
-	{
-		for (int j = 0; j < 3; j++)
-		{
-			printf("%f\t", TimesSelectionSort[i][j]);
+			}
 		}
-		if (i == 0)
-		{
-			printf("Small");
-		}
-		if (i == 1)
-		{
-			printf("Medium");
-		}
-		if (i == 2)
-		{
-			printf("Large");
-		}
-		printf("\n");
-
 	}
 }
