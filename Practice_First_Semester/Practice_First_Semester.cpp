@@ -12,6 +12,11 @@
 
 int main()
 {
+	TestBubbleSort();
+	TestShellSort();
+	TestComparisonCountingSort();
+	TestSelectionSort();
+
 	srand(time(NULL));
 
 	const int SMALL_SIZE = 200;
@@ -21,6 +26,7 @@ int main()
 	int A[SMALL_SIZE];
 	int B[MEDIUM_SIZE];
 	int C[LARGE_SIZE];
+	
 	int count[LARGE_SIZE];
 	int res[LARGE_SIZE];
 

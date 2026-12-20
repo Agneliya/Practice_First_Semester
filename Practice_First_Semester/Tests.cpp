@@ -38,6 +38,76 @@ void TestBubbleSort()
 	}
 	assert(sorted == true);
 }
+void TestShellSort()
+{
+	int A[] = { 6,5,1,2,3 };
+	assert(sizeof(A) / sizeof(A[0]) == 5);
+	int n = sizeof(A) / sizeof(A[0]);
+	MyShellSort(A, n);
+	printf("Sorted array: ");
+	for (int i = 0; i < n; i++) {
+		printf("%d ", A[i]);
+	}
+	printf("\n");
+	bool sorted = true;
+	for (int i = 1; i < n; i++)
+	{
+		if (A[i - 1] > A[i])
+		{
+			sorted = false;
+		}
+	}
+	assert(sorted == true);
+
+}
+
+void TestComparisonCountingSort()
+{
+	int A[] = { 6,5,1,2,3 };
+	int count[6];
+	int res[6];
+	assert(sizeof(A) / sizeof(A[0]) == 5);
+	int n = sizeof(A) / sizeof(A[0]);
+	MyComparisonCountingSort(A, count, res, n);
+	printf("Sorted array: ");
+	for (int i = 0; i < n; i++) {
+		printf("%d ", A[i]);
+	}
+	printf("\n");
+	bool sorted = true;
+	for (int i = 1; i < n; i++)
+	{
+		if (A[i - 1] > A[i])
+		{
+			sorted = false;
+		}
+	}
+	assert(sorted == true);
+
+}
+
+void TestSelectionSort()
+{
+	int A[] = { 6,5,1,2,3 };
+	assert(sizeof(A) / sizeof(A[0]) == 5);
+	int n = sizeof(A) / sizeof(A[0]);
+	MySelectionSort(A, n);
+	printf("Sorted array: ");
+	for (int i = 0; i < n; i++) {
+		printf("%d ", A[i]);
+	}
+	printf("\n");
+	bool sorted = true;
+	for (int i = 1; i < n; i++)
+	{
+		if (A[i - 1] > A[i])
+		{
+			sorted = false;
+		}
+	}
+	assert(sorted == true);
+
+}
 
 void RandomFillArray(int* I, int n)
 {
