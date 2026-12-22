@@ -104,7 +104,6 @@ int main()
 				CaptureShellSortTimings(A, SMALL_SIZE, TimesShellSort[0]);
 				CaptureShellSortTimings(B, MEDIUM_SIZE, TimesShellSort[1]);
 				CaptureShellSortTimings(C, LARGE_SIZE, TimesShellSort[2]);
-				PrintSortTimings("Shell", TimesShellSort);
 
 
 				double TimesBubbleSort[3][3];
@@ -112,7 +111,6 @@ int main()
 				CaptureBubbleSortTimings(A, SMALL_SIZE, TimesBubbleSort[0]);
 				CaptureBubbleSortTimings(B, MEDIUM_SIZE, TimesBubbleSort[1]);
 				CaptureBubbleSortTimings(C, LARGE_SIZE, TimesBubbleSort[2]);
-				PrintSortTimings("Bubble", TimesBubbleSort);
 
 
 				double TimesComparisonCountingSort[3][3];
@@ -120,7 +118,6 @@ int main()
 				CaptureComparisonCountingSortTimings(A, SMALL_SIZE, TimesComparisonCountingSort[0]);
 				CaptureComparisonCountingSortTimings(B, MEDIUM_SIZE, TimesComparisonCountingSort[1]);
 				CaptureComparisonCountingSortTimings(C, LARGE_SIZE, TimesComparisonCountingSort[2]);
-				PrintSortTimings("Comparison Counting", TimesComparisonCountingSort);
 
 
 				double TimesSelectionSort[3][3];
@@ -128,7 +125,6 @@ int main()
 				CaptureSelectionSortTimings(A, SMALL_SIZE, TimesSelectionSort[0]);
 				CaptureSelectionSortTimings(B, MEDIUM_SIZE, TimesSelectionSort[1]);
 				CaptureSelectionSortTimings(C, LARGE_SIZE, TimesSelectionSort[2]);
-				PrintSortTimings("Selection", TimesSelectionSort);
 
 				printf("Better sort: \n");
 				printf("Random\tOrdered\tRevers\n");
