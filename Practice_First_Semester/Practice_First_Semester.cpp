@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "Sorting.h"
 #include "Tests.h"
+#include "Parser.h"
 
 #include <stdlib.h>
 #include <time.h>
@@ -39,11 +40,6 @@ void PrintSortTimings(const char* sortName, double Timings[3][3])
 
 int main()
 {
-	TestBubbleSort();
-	TestShellSort();
-	TestComparisonCountingSort();
-	TestSelectionSort();
-
 	srand(time(NULL));
 
 	const int SMALL_SIZE = 200;
@@ -54,15 +50,12 @@ int main()
 	int B[MEDIUM_SIZE];
 	int C[LARGE_SIZE];
 
-	int count[LARGE_SIZE];
-	int res[LARGE_SIZE];
-
 	while(true)
 	{
-		printf("Ticket 5. \nWrite number srting and press enter.\n 1. Shell\n 2. Bubble\n 3. Comparison Counting\n 4. Selection\n 5. All\n");
+		printf("Ticket 5. \nWrite number srting and press enter.\n 1. Shell\n 2. Bubble\n 3. Comparison Counting\n 4. Selection\n 5. All sorts\n 6. Recursive descent method\n");
 		int sort_number = 0;
 		scanf_s("%d", &sort_number);
-		if (sort_number >= 1 && sort_number <= 5)
+		if (sort_number >= 1 && sort_number <= 6)
 		{
 			if (sort_number == 1)
 			{
@@ -211,6 +204,14 @@ int main()
 					printf("\n");
 				}
 				printf("\nS - Shell\nB - Bubble\nC - Comparison Counting\ns - Selection\n");
+			}
+			if (sort_number == 6)
+			{
+				char buffer[256];
+				printf("Enter the expression:\n");
+				scanf_s("%255s", buffer, (unsigned)sizeof buffer);
+				double res = evaluate(buffer);
+				printf("Result: %f\n", res);
 			}
 		}
 	}

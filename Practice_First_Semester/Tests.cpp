@@ -133,31 +133,33 @@ void ReversOrderedFillArray(int* I, int n)
 
 double RunBubbleSort(int* I, int n)
 {
-	clock_t t0 = clock();
-	bubbleSort(I, n);
-	clock_t t1 = clock();
+	struct timespec tt0, tt1;
+	timespec_get(&tt0, TIME_UTC);
 
-	double sec = (double)(t1 - t0) / CLOCKS_PER_SEC;
+	bubbleSort(I, n);
+
+	timespec_get(&tt1, TIME_UTC);
+	double sec = (tt1.tv_sec - tt0.tv_sec) + (tt1.tv_nsec - tt0.tv_nsec) / 1e9;
 	return sec;
 }
 
 void CaptureBubbleSortTimings(int* I, int n, double* Times)
 {
-	double sec = -1.0;
-
+	double sec = 0.0;
 	RandomFillArray(I, n);
 	sec = RunBubbleSort(I, n);
-	//printf("time = %.6f s\n", sec);
 	Times[0] = sec;
 
-	OrderedFillArray(I, n);
-	sec = RunBubbleSort(I, n);
-	//printf("time = %.6f s\n", sec);
-	Times[1] = sec;
+	sec = 0;
+	for (int i = 0; i < 10; i++)
+	{
+		OrderedFillArray(I, n);
+		sec += RunBubbleSort(I, n);
+	}
+	Times[1] = sec/10.0;
 
 	ReversOrderedFillArray(I, n);
 	sec = RunBubbleSort(I, n);
-	//printf("time = %.6f s\n", sec);
 	Times[2] = sec;
 }
 
