@@ -133,13 +133,15 @@ void ReversOrderedFillArray(int* I, int n)
 
 double RunBubbleSort(int* I, int n)
 {
-	struct timespec tt0, tt1;
-	timespec_get(&tt0, TIME_UTC);
-
+	clock_t t0 = clock();
 	bubbleSort(I, n);
+	for (int i = 0; i < 1000000; i++)
+	{
+		__noop;
+	}
+	clock_t t1 = clock();
 
-	timespec_get(&tt1, TIME_UTC);
-	double sec = (tt1.tv_sec - tt0.tv_sec) + (tt1.tv_nsec - tt0.tv_nsec) / 1e9;
+	double sec = (double)(t1 - t0) / CLOCKS_PER_SEC;
 	return sec;
 }
 
@@ -167,6 +169,10 @@ double RunShellSort(int* I, int n)
 {
 	clock_t t0 = clock();
 	MyShellSort(I, n);
+	for (int i = 0; i < 1000000; i++)
+	{
+		__noop;
+	}
 	clock_t t1 = clock();
 
 	double sec = (double)(t1 - t0) / CLOCKS_PER_SEC;
@@ -197,6 +203,10 @@ double RunComparisonCountingSort(int* I, int n)
 {
 	clock_t t0 = clock();
 	MyComparisonCountingSort(I, n);
+	for (int i = 0; i < 1000000; i++)
+	{
+		__noop;
+	}
 	clock_t t1 = clock();
 
 	double sec = (double)(t1 - t0) / CLOCKS_PER_SEC;
@@ -224,6 +234,10 @@ double RunSelectionSort(int* I, int n)
 {
 	clock_t t0 = clock();
 	MySelectionSort(I, n);
+	for (int i = 0; i < 1000000; i++)
+	{
+		__noop;
+	}
 	clock_t t1 = clock();
 
 	double sec = (double)(t1 - t0) / CLOCKS_PER_SEC;
